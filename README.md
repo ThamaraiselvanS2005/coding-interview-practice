@@ -66,6 +66,12 @@ The first example reads a count, then that many integers. Its sum needs a wider 
 - [Square](Patterns/Square.java)
 - [Staircase](Patterns/Staircase.java)
 
+## Practice a single pass through an array
+
+Run `java Arrays/BirthdayCakeCandles.java` and enter `5 2 2 4 1 4`. The first number is the count. Among the five heights, 4 is the tallest and appears twice.
+
+Trace the highest value and its count as each height arrives. When the first 4 arrives, reset the count to one. The final 4 brings it to two. This works without storing the whole array.
+
 ## Automated checks
 
 Run `python3 check.py` with Python 3.9+ and JDK 21 on your PATH. The script compiles all Java sources in a temporary directory and compares selected console runs with expected results. GitHub Actions runs the same checks on pushes and pull requests.

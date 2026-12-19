@@ -1,43 +1,20 @@
-import java.io.*;
-import java.util.*;
+import java.util.Scanner;
 
 public class BirthdayCakeCandles {
-
-    public static void found(int[] a,int key,int n ){
-
-        boolean istrue = false;
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        int n = input.nextInt();
+        int tallest = Integer.MIN_VALUE;
         int count = 0;
-
-        for(int i = 0 ; i < n ; i++)
-        {
-            if(a[i] == key)
+        for (int i = 0; i < n; i++) {
+            int height = input.nextInt();
+            if (height > tallest) {
+                tallest = height;
+                count = 1;
+            } else if (height == tallest) {
                 count++;
-
+            }
         }
         System.out.println(count);
-
-    }
-
-    public static void main(String[] args) {
-
-        Scanner scan = new Scanner(System.in);
-        int n = scan.nextInt();
-        int a[] = new int[n];
-        int max = Integer.MIN_VALUE;
-
-        for(int i = 0; i<n ; i ++)
-        {
-            a[i] = scan.nextInt();
-        }
-
-        for(int i = 0 ; i < n ; i++)
-        {
-            if(a[i] >= max)
-                max = a[i];
-
-        }
-
-        found(a,max,n);
-
     }
 }

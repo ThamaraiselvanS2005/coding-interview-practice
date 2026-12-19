@@ -15,6 +15,16 @@ CASES = [('AVeryBigSum', '3 1000000000 1000000000 1000000000', '3000000000'),
  ('Rectangle', '2 3', '***\n***'),
  ('Staircase', '3', '*\n**\n***')]
 
+CASES += [
+    ("BirthdayCakeCandles", "5 2 2 4 1 4", "2"),
+    ("BirthdayCakeCandles", "3 7 7 7", "3"),
+    ("BirthdayCakeCandles", "1 9", "1"),
+    ("MaximumElementInAnArray", "3 -4 -1 -8", "-1"),
+    ("MinimumElementInAnArray", "3 4 1 8", "1"),
+    ("PrimeNumber", "2", "Prime"),
+    ("AutomorphicNumber", "0", "Automorphic"),
+]
+
 with TemporaryDirectory() as out:
     sources = sorted(str(p) for p in Path(__file__).parent.rglob("*.java"))
     run(["javac", "-d", out, *sources], check=True, timeout=60)
